@@ -1,8 +1,19 @@
-#include <CAN.h>
+#include <ESP32-TWAI-CAN.hpp>
+#include <SoftwareSerial.h>
 
 // Pin Assignments
 
-#define DAQ_BUTTON_PIN   4
+#define DAQ_BUTTON_PIN   35
+#define CAN_TX_PIN       17
+#define CAN_RX_PIN       16
+
+#define DASH_TX_PIN      22
+#define DASH_RX_PIN      21
+
+#define SD_CS             5
+#define SD_CLK           18
+#define SD_MISO          19
+#define SD_MOSI          23
 
 // -------------------
 
@@ -12,21 +23,28 @@
 const unsigned long button_Debounce_Millis = 50;
 const unsigned long DAQ_Button_Hold_Millis = 1000;
 
+uint8_t nullSetSerial[] = {0,0};
+uint8_t nullSetCAN[] = {0,0,0,0,0,0,0,0};
+
+const unsigned long serialWriteTimeout = 100; // ms
+
 // -------------------
 
 
 // CAN Settings
 
-const uint32_t DATA_REQUEST_CAN_ID = 0xFF000000; // CAN ID for DAQ Master's transmit request
+const uint32_t DATA_REQUEST_CAN_ID = 0x0FF00000; // CAN ID for DAQ Master's transmit request
 
-const uint32_t DAQA_CAN_ID = 0x1CFFF000;         // CAN ID for DAQ Bus A
-const uint32_t DAQB_CAN_ID = 0x1CFFF001;         // CAN ID for DAQ Bus B
+const uint32_t DAQA_CAN_ID = 0x0CFFF000;         // CAN ID for DAQ Bus A
+const uint32_t DAQB_CAN_ID = 0x0CFFF001;         // CAN ID for DAQ Bus B
 
 const uint32_t PE6_CAN_ID = 0x0CFFF548;          // CAN ID for PE6
 const uint32_t PE4_CAN_ID = 0x0CFFF348;          // CAN ID for PE4
-const uint32_t PE1_CAN_ID = 0x0CFFF048;          // CAN ID for PE1
+const uint32_t PE1_CAN_ID = 0x0CFFD048;          // CAN ID for PE1
 
-const int CAN_Bit_Rate = 500e3;
+const int CAN_Bit_Rate = 500; // Mb/s
+const int CAN_TX_Timeout = 10; // ms
+const int CAN_RX_Timeout = 10; // ms
 
 // -------------------
 
@@ -34,6 +52,9 @@ const int CAN_Bit_Rate = 500e3;
 // Serial IDs
 
 #define START_BYTE    0x91
+#define END_BYTE      '\n'
+#define ACK_BYTE      0xF7
+
 #define RPM_ID        0x81
 #define Gear_ID       0x82
 #define BattVolt_ID   0x83
@@ -41,7 +62,6 @@ const int CAN_Bit_Rate = 500e3;
 #define Speed_ID      0x85
 #define Button_ID     0x86
 #define DAQStart_ID   0x87
-#define END_BYTE      '\n'
 
 enum dataType {
   RPM,
@@ -55,22 +75,38 @@ enum dataType {
 
 // -------------------
 
+EspSoftwareSerial::UART dashSerial;
 
 void setup() {
 
   // Serial startup
-  Serial.begin(9600);
+  Serial.begin(115200);
   while(!Serial);
-  Serial1.begin(500e3);
-  while(!Serial1);
+  dashSerial.begin(57600, EspSoftwareSerial::SWSERIAL_8E1, DASH_RX_PIN, DASH_TX_PIN, false);
+  while(!dashSerial);
 
-  // CAN Startup
-  if(!CAN.begin(CAN_Bit_Rate)){
-    Serial.println("CAN Initialization Failed");
+  
+  // Set CAN pins
+	ESP32Can.setPins(CAN_TX_PIN, CAN_RX_PIN);
+	
+  // Set CAN Queue Buffer Size
+  ESP32Can.setRxQueueSize(100);
+	ESP32Can.setTxQueueSize(100);
+
+  // Set CAN bitrate to 500kb/s
+  ESP32Can.setSpeed(ESP32Can.convertSpeed(CAN_Bit_Rate));
+
+  // Initialize CAN bus
+  if(!ESP32Can.begin()) {
+    Serial.println("CAN bus failed to initialize");
   }
+
+
 
   // Pinmode Assignments
   pinMode(DAQ_BUTTON_PIN, INPUT);
+
+  Serial.println("Setup Complete");
 }
 
 
@@ -81,15 +117,21 @@ bool prevDAQButtonState = false;
 bool buttonDebouncePeriod = false;
 unsigned long buttonPressStartTime = 0;
 
+CanFrame rxFrame;
+
 void loop() {
   unsigned long loopTime = millis();
+
+  // Flushing CAN buffer
+  Serial.println(ESP32Can.inRxQueue());
+
 
   // Button Press Logic
   bool DAQButtonState = digitalRead(DAQ_BUTTON_PIN);
 
   if(DAQButtonState && !prevDAQButtonState && !buttonDebouncePeriod){
     buttonDebouncePeriod = true;
-    buttonPressStartTime = loopTime
+    buttonPressStartTime = loopTime;
   }
 
   // Button Debounce Logic (makes sure the button does not rebound and immediately turn off)
@@ -107,22 +149,68 @@ void loop() {
     // Button was held long enough to activate data collection
     if(loopTime > (buttonPressStartTime + DAQ_Button_Hold_Millis)){
       // Update local variable
-      collectingData = !collectingData
+      collectingData = !collectingData;
 
       // Send DAQ toggle to CAN bus
-
+      sendCANMessage(DATA_REQUEST_CAN_ID, nullSetCAN);
 
       // Send DAQ toggle message to dash
-      writeSerialData(DAQStart_ID, {0,0});
+      writeSerialData(DAQTOGGLE, nullSetSerial);
 
     } else { // Standard Button Press
       // Send button press message to dash
-      writeSerialData(Button_ID, {0,0});
+      writeSerialData(BUTTON, nullSetSerial);
     }
   }
 
 
   // CAN receive logic
+  if(ESP32Can.readFrame(rxFrame, CAN_RX_Timeout)){
+    if(rxFrame.identifier == DAQA_CAN_ID){
+      
+    } else if(rxFrame.identifier == DAQB_CAN_ID){
+
+    } else if(rxFrame.identifier == PE6_CAN_ID){ // Voltage & ECT
+      Serial.println("PE6");
+
+      // Reconstruct data
+      float batteryVolt = (float)(rxFrame.data[1] << 8 | rxFrame.data[0]) * 0.01;
+      float ectTemp = (float)(rxFrame.data[5] << 8 | rxFrame.data[4]) * 0.1;
+
+      // Send to dash over serial comms
+      uint8_t byteArrayBatt[] = {rxFrame.data[1], rxFrame.data[0]};
+      writeSerialData(BATTERYVOLTS, byteArrayBatt);
+
+      // Data logger
+      if(collectingData){
+
+      }
+      
+    } else if(rxFrame.identifier == PE4_CAN_ID){
+      Serial.println("PE4");
+    } else if(rxFrame.identifier == PE1_CAN_ID){ // RPM & TPS
+      Serial.println("PE1");
+
+      // Reconstruct data
+      uint16_t rpm = ((uint16_t)(rxFrame.data[1]) << 8) | (uint16_t)(rxFrame.data[0]);
+      float tps = (float)(rxFrame.data[3] << 8 | rxFrame.data[2]) * 0.1;
+
+      // Send to dash over serial comms
+      uint8_t byteArrayRPM[] = {rxFrame.data[1], rxFrame.data[0]};
+      writeSerialData(RPM, byteArrayRPM);
+
+      // Data logger
+      if(collectingData){
+
+      }
+
+    } else {
+      //Serial.println("Error in identifying CAN message");
+    }
+  } else {
+    //Serial.println("No CAN messages found");
+  }
+
 
   // Transmit RPM Logic
   uint16_t rpm = 5;
@@ -136,65 +224,75 @@ void loop() {
 
 // Utility functions
 
+unsigned long targetSerialTimeout = 0;
+
 // Writes data to serial port, based on CFR protocol
 void writeSerialData(dataType type, uint8_t data[2]){
   // Send the start byte to indicate the message has begun
-  Serial1.write(START_BYTE);
+  dashSerial.write(START_BYTE);
+
+  targetSerialTimeout = millis() + serialWriteTimeout;
+  while(!dashSerial.available()){
+    if(millis() > targetSerialTimeout) return;
+  }
+
+  uint8_t readByte = dashSerial.read();
+  if(readByte != ACK_BYTE) return;
 
   switch(type){
     case RPM:
     {
-      Serial1.write(RPM_ID);
-      Serial1.write(data[0]);
-      Serial1.write(data[1]);
+      dashSerial.write(RPM_ID);
+      dashSerial.write(data[0]);
+      dashSerial.write(data[1]);
 
       break;
     }
 
     case GEAR:
     {
-      Serial1.write(Gear_ID);
-      Serial1.write(data[0]);
+      dashSerial.write(Gear_ID);
+      dashSerial.write(data[0]);
 
       break;
     }
 
     case BATTERYVOLTS:
     {
-      Serial1.write(BattVolt_ID);
-      Serial1.write(data[0]);
-      Serial1.write(data[1]);
+      dashSerial.write(BattVolt_ID);
+      dashSerial.write(data[0]);
+      dashSerial.write(data[1]);
 
       break;
     }
 
     case ECT:
     {
-      Serial1.write(ECT_ID);
-      Serial1.write(data[0]);
-      Serial1.write(data[1]);
+      dashSerial.write(ECT_ID);
+      dashSerial.write(data[0]);
+      dashSerial.write(data[1]);
 
       break;
     }
 
     case SPEED:
     {
-      Serial1.write(Speed_ID);
-      Serial1.write(data[0]);
-      Serial1.write(data[1]);
+      dashSerial.write(Speed_ID);
+      dashSerial.write(data[0]);
+      dashSerial.write(data[1]);
       break;
     }
 
     case BUTTON:
     {
-      Serial1.write(Button_ID);
+      dashSerial.write(Button_ID);
 
       break;
     }
 
     case DAQTOGGLE:
     {
-      Serial1.write(DAQStart_ID);
+      dashSerial.write(DAQStart_ID);
 
       break;
     }
@@ -208,30 +306,21 @@ void writeSerialData(dataType type, uint8_t data[2]){
   }
 
   // Send the newline character to indicate the message has ended
-  Serial1.write(END_BYTE);
+  dashSerial.write(END_BYTE);
 }
 
-// Returns pointer to saved serial data
-uint8_t *readIncomingSerial1(){
-  int idx = 0;
-  static uint8_t result[4] = {0,0,0,0};
+// Sends a full CAN bus message (8 bytes)
+bool sendCANMessage(uint32_t identifier, uint8_t data[8]){
+  CanFrame txFrame = {0};
+  txFrame.identifier = identifier;
+  txFrame.extd = 1; // Extended frame (29-bit address)
 
-  while(idx < 3 && Serial1.available()){
-    uint8_t byteReceived = Serial1.read();
-
-    // Protection to ensure every message is synced to the start byte
-    if(idx == 0 && byteReceived != START_BYTE) break;
-
-    // Protection to end the loop when the end byte is reached
-    if(byteReceived == END_BYTE){
-      break;
-    }
-
-    result[idx] = byteReceived;
-    idx++;
+  txFrame.data_length_code = 8; // Number of bytes in message
+  for(int i = 0; i < 8; i++){
+    txFrame.data[i] = data[i];
   }
 
-  return result;
+  return ESP32Can.writeFrame(txFrame);
 }
 
 // ------------------------------------------------------------

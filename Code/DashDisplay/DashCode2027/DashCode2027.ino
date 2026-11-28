@@ -11,6 +11,11 @@
 #include <SPI.h>
 
 
+// Constant Value Definitions
+const unsigned long serialReadTimeout = 20;// ms
+uint8_t nullSetSerial[3] = {0,0,0};
+// -------------------
+
 
 // TFT Pin Definitions
 #define TFT_RST   8
@@ -39,6 +44,9 @@ const uint16_t Green = RGB565(0, 255, 0);
 
 // Serial IDs
 #define START_BYTE    0x91
+#define END_BYTE      '\n'
+#define ACK_BYTE      0xF7
+
 #define RPM_ID        0x81
 #define Gear_ID       0x82
 #define BattVolt_ID   0x83
@@ -46,7 +54,6 @@ const uint16_t Green = RGB565(0, 255, 0);
 #define Speed_ID      0x85
 #define Button_ID     0x86
 #define DAQStart_ID   0x87
-#define END_BYTE      '\n'
 // -------------------
 
 
@@ -75,7 +82,7 @@ void setup(){
 
   // Serial settings
   Serial.begin(9600); // USB Debug Serial
-  Serial1.begin(500e3); // Connection to ESP32
+  Serial1.begin(57600); // Connection to ESP32
   SPI.begin(); // Initialize the SPI bus if not already initialized.
   SPI.beginTransaction(tftSPISettings); // Configure SPI interface for the display
 
@@ -343,43 +350,40 @@ void loop(){
 
   uint8_t *serialData = readIncomingSerial1();
 
-  
-  Serial.print("data0: ");
-  Serial.println(serialData[0]);
+  /*if(serialData[0] != 0 || serialData[1] != 0 || serialData[2] != 0){
+    Serial.print("data0: ");
+    Serial.println(serialData[0]);
 
-  Serial.print("data1: ");
-  Serial.println(serialData[1]);
+    Serial.print("data1: ");
+    Serial.println(serialData[1]);
 
-  Serial.print("data2: ");
-  Serial.println(serialData[2]);
-
-  Serial.print("data3: ");
-  Serial.println(serialData[3]);
-  
+    Serial.print("data2: ");
+    Serial.println(serialData[2]);
+  }*/
     
-  switch(serialData[1]){
+  switch(serialData[0]){
 
     case RPM_ID:
     {
-      uint16_t rpm = ((uint16_t)serialData[2] << 8) | ((uint16_t)serialData[3]);
+      uint16_t rpm = ((uint16_t)serialData[1] << 8) | ((uint16_t)serialData[2]);
       drawRPMMeter(rpm);
       break;
     }
     case Gear_ID:
     {
-      uint8_t gear = serialData[2];
+      uint8_t gear = serialData[1];
       drawGear(gear);
       break;
     }
     case BattVolt_ID:
     {
-      float batt = (serialData[2] << 8 | serialData[3]) * 0.01;
+      float batt = (serialData[1] << 8 | serialData[2]) * 0.01;
       drawBatteryVolts(batt);
       break;
     }
     case ECT_ID:
     {
-      float ect = (serialData[2] << 8 | serialData[3]) * 0.1;
+      float ect = (serialData[1] << 8 | serialData[2]) * 0.1;
       drawECT(ect);
       break;
     }
@@ -415,16 +419,33 @@ void writeTextToScreen(String text, uint16_t x, uint16_t y, uint8_t txtSize, uin
   tft.print(text);
 }
 
+bool waitingForSerial = false;
+unsigned long targetSerialTimeout = 0;
+
 // Returns pointer to saved serial data
 uint8_t *readIncomingSerial1(){
+  waitingForSerial = false;
   int idx = 0;
-  static uint8_t result[4] = {0,0,0,0};
+  static uint8_t result[3] = {0,0,0};
 
-  while(idx < 4 && Serial1.available()){
+  // Protection to ensure every message is synced to the start byte
+  if(Serial1.read() != START_BYTE) return result;
+
+  Serial1.write(ACK_BYTE);
+
+  while(idx < 3){
+    if(!Serial1.available()){
+      waitingForSerial = true;
+      targetSerialTimeout = millis() + serialReadTimeout;
+    }
+
+    while(waitingForSerial){
+      if(Serial1.available()) waitingForSerial = false;
+
+      if(millis() > targetSerialTimeout) return nullSetSerial;
+    }
+
     uint8_t byteReceived = Serial1.read();
-
-    // Protection to ensure every message is synced to the start byte
-    if(idx == 0 && byteReceived != START_BYTE) break;
 
     // Protection to end the loop when the end byte is reached
     if(byteReceived == END_BYTE){
