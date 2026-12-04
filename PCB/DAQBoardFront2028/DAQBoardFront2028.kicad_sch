@@ -16051,16 +16051,6 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 43.18) (xy 36.83 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "81648d9c-3d14-4dcc-958a-76c0e7221182")
-	)
-	(wire
-		(pts
 			(xy 238.76 35.56) (xy 238.76 31.75)
 		)
 		(stroke
@@ -16481,6 +16471,16 @@
 	)
 	(wire
 		(pts
+			(xy 27.94 50.8) (xy 36.83 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2fdcbe7-4c22-4793-a9c4-d6fdbcfcf921")
+	)
+	(wire
+		(pts
 			(xy 251.46 90.17) (xy 173.99 90.17)
 		)
 		(stroke
@@ -16591,6 +16591,16 @@
 	)
 	(wire
 		(pts
+			(xy 27.94 43.18) (xy 36.83 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d0553a8f-076f-4ff6-b668-5c1bafec004c")
+	)
+	(wire
+		(pts
 			(xy 168.91 83.82) (xy 168.91 90.17)
 		)
 		(stroke
@@ -16598,16 +16608,6 @@
 			(type default)
 		)
 		(uuid "d077a1b2-eb73-4db8-8821-a64abd9b5698")
-	)
-	(wire
-		(pts
-			(xy 27.94 50.8) (xy 36.83 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d07b092c-8475-4b48-845b-c1a28a26316a")
 	)
 	(wire
 		(pts
@@ -17420,7 +17420,7 @@
 		(uuid "c0366b5c-6f90-4928-a920-f28d5e03bd1d")
 	)
 	(label "CANTx"
-		(at 27.94 50.8 0)
+		(at 27.94 43.18 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -17500,7 +17500,7 @@
 		(uuid "d752843f-02d0-438b-a170-a7dd4a318870")
 	)
 	(label "CANRx"
-		(at 27.94 43.18 0)
+		(at 27.94 50.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -17690,7 +17690,7 @@
 			(uuid "fcdfffcf-c674-4159-a3b3-228aef37696c")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "L2")
 					(unit 1)
@@ -17840,7 +17840,7 @@
 			(uuid "b5358a47-8ce8-45aa-b131-b2278c6615db")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "J2")
 					(unit 1)
@@ -17930,7 +17930,7 @@
 			(uuid "6f2bcf9f-28fe-41ce-b262-a2312f6f9519")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R20")
 					(unit 1)
@@ -18009,7 +18009,7 @@
 			(uuid "cd152cb6-9ad6-4d59-bdd3-ca1c7612b607")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "L3")
 					(unit 1)
@@ -18151,7 +18151,7 @@
 			(uuid "163db489-5394-4dcd-8cde-f07e719ab07a")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "D3")
 					(unit 1)
@@ -18233,7 +18233,7 @@
 			(uuid "9a6d85a5-f869-467c-8b27-96a550621005")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R13")
 					(unit 1)
@@ -18323,7 +18323,7 @@
 			(uuid "09662145-78f3-41f8-bcca-c9a85db84851")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R7")
 					(unit 1)
@@ -18402,7 +18402,7 @@
 			(uuid "515c14fb-3762-4b55-b2b4-bb91f85731f1")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "L1")
 					(unit 1)
@@ -18499,7 +18499,7 @@
 			(uuid "c922623f-777a-42af-aaed-6545203abc4f")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "U1")
 					(unit 1)
@@ -18578,7 +18578,7 @@
 			(uuid "cc0150b8-6a83-4973-a718-3a74d3cb4053")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R2")
 					(unit 1)
@@ -18660,7 +18660,7 @@
 			(uuid "b0694de7-fbbb-4420-bc80-44c738158754")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R16")
 					(unit 1)
@@ -18742,7 +18742,7 @@
 			(uuid "17a489ac-31b9-4888-bed4-a88972e6cdcf")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "C2")
 					(unit 1)
@@ -18884,7 +18884,7 @@
 			(uuid "1b41a25d-d9b2-4473-8397-70676cab5b88")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "D2")
 					(unit 1)
@@ -18963,7 +18963,7 @@
 			(uuid "3f05ea54-ab1b-491c-9bbb-9f0b2b0b0b17")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R3")
 					(unit 1)
@@ -19106,7 +19106,7 @@
 			(uuid "83f52e4f-be10-497f-b50f-bc5a75f48d26")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "C7")
 					(unit 1)
@@ -19185,7 +19185,7 @@
 			(uuid "c666f84d-8a90-46da-a543-fb0f4c53b44d")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "H2")
 					(unit 1)
@@ -19266,7 +19266,7 @@
 			(uuid "8ba847ca-0f86-4632-b244-2ee64cfd46f8")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R19")
 					(unit 1)
@@ -19443,7 +19443,7 @@
 			(uuid "f5365818-efc0-4038-b873-5c3b01361ed2")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "IC2")
 					(unit 1)
@@ -19587,7 +19587,7 @@
 			(uuid "e274d5a6-c64b-4888-a050-1821e56cceab")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R12")
 					(unit 1)
@@ -19666,7 +19666,7 @@
 			(uuid "b9148109-a111-4a1a-bc6b-96653b8554ae")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R1")
 					(unit 1)
@@ -19756,7 +19756,7 @@
 			(uuid "91130a1c-f4a7-42aa-a126-6c1fe41905f3")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R8")
 					(unit 1)
@@ -19838,7 +19838,7 @@
 			(uuid "ca31a6f6-36f6-4e3b-90f9-ce67153ef0e8")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "C3")
 					(unit 1)
@@ -20006,7 +20006,7 @@
 			(uuid "814e654f-6d18-4456-a900-c8d6571f3204")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "C1")
 					(unit 1)
@@ -20087,7 +20087,7 @@
 			(uuid "db23ee50-4900-44fa-8c91-0107f3571ad3")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R18")
 					(unit 1)
@@ -20169,7 +20169,7 @@
 			(uuid "8999bf06-bbb2-4603-a067-991521719a79")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R14")
 					(unit 1)
@@ -20259,7 +20259,7 @@
 			(uuid "beed0532-708a-4007-b5a9-044eaadc97ce")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R21")
 					(unit 1)
@@ -20349,7 +20349,7 @@
 			(uuid "a86f3804-1edd-4aa7-bbae-bc1c1652c22d")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R9")
 					(unit 1)
@@ -20439,7 +20439,7 @@
 			(uuid "05732706-9143-4f6a-b907-9b511f72f95d")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R4")
 					(unit 1)
@@ -20582,7 +20582,7 @@
 			(uuid "fa8dfe66-ffb7-4b7c-9501-9ce2b91737a1")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "C6")
 					(unit 1)
@@ -20659,7 +20659,7 @@
 			(uuid "029660ce-8aec-476c-b902-0f9b84eba6e0")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "#PWR015")
 					(unit 1)
@@ -20740,7 +20740,7 @@
 			(uuid "c1d2962b-5ad8-4566-a419-e67c7aa2d7b4")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R17")
 					(unit 1)
@@ -20822,7 +20822,7 @@
 			(uuid "e21a8c7d-b3be-4a75-8c0e-3c20d4c14001")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R22")
 					(unit 1)
@@ -20988,7 +20988,7 @@
 			(uuid "b2efd919-d611-4b70-88db-97f20ef5825d")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "L4")
 					(unit 1)
@@ -21078,7 +21078,7 @@
 			(uuid "bfb33443-7259-4ced-b1bd-9da403f79c72")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R10")
 					(unit 1)
@@ -21165,7 +21165,7 @@
 			(uuid "c7d801ff-88b8-4e9d-ab87-424dece69fca")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "T1")
 					(unit 1)
@@ -21247,7 +21247,7 @@
 			(uuid "2f50355f-23e1-410a-a617-db7880c59c33")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "C5")
 					(unit 1)
@@ -21347,7 +21347,7 @@
 			(uuid "ec72ac6f-6cef-48aa-9583-4b9bc2396010")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "U5")
 					(unit 1)
@@ -21426,7 +21426,7 @@
 			(uuid "f2270782-a87d-4f27-92c9-e02b8d4dd900")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R15")
 					(unit 1)
@@ -21507,7 +21507,7 @@
 			(uuid "f3a82b4e-2b6c-4286-aab5-3fdb4c5f6177")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "C8")
 					(unit 1)
@@ -21700,7 +21700,7 @@
 			(uuid "2f2daf4d-41fc-4f44-95a0-75e44bc807da")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "U3")
 					(unit 1)
@@ -21779,7 +21779,7 @@
 			(uuid "991fe6e3-7e77-4a7c-8e99-0f66e3cbbdd6")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R6")
 					(unit 1)
@@ -21858,7 +21858,7 @@
 			(uuid "b403d72a-14ff-49eb-9e01-ead03fd0d1a2")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "H1")
 					(unit 1)
@@ -21963,7 +21963,7 @@
 			(uuid "174b63eb-20aa-4063-9ad2-ba3ed649096a")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "J1")
 					(unit 1)
@@ -22045,7 +22045,7 @@
 			(uuid "edbffd51-592e-4994-b82a-7a3ac077eb3a")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "C4")
 					(unit 1)
@@ -22124,7 +22124,7 @@
 			(uuid "9f9f1814-1ead-4f10-8666-40421d5920b0")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "H3")
 					(unit 1)
@@ -22214,7 +22214,7 @@
 			(uuid "3b7cffd9-4696-4810-b42b-b1ac7d2edbfe")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R5")
 					(unit 1)
@@ -22380,7 +22380,7 @@
 			(uuid "c196e84f-8801-4ad5-9031-082896c0f6f1")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "R11")
 					(unit 1)
@@ -22469,7 +22469,7 @@
 			(uuid "9110e271-5c8e-4b3e-9f0b-fe140a36a99e")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "T2")
 					(unit 1)
@@ -22548,7 +22548,7 @@
 			(uuid "a7f93e7a-9f46-4417-84c5-40f4e6a63f04")
 		)
 		(instances
-			(project "DAQBoardFront"
+			(project "DAQBoardFront2028"
 				(path "/b8c14199-b7a8-42b0-9649-393d2e0c6b59"
 					(reference "H4")
 					(unit 1)

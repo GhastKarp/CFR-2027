@@ -106,7 +106,7 @@ void setup(){
   drawECT(0.0);
 
   // DAQ Status Light
-  toggleDAQStatus();
+  setDAQStatus(false);
 }
 
 // Display drawing functions
@@ -277,10 +277,7 @@ void drawECT(float ect){
   prevThermometerStage = thermometerStage;
 }
 
-bool DAQStatus = true;
-void toggleDAQStatus(){
-  DAQStatus = !DAQStatus;
-
+void setDAQStatus(bool on){
   // Write text to screen
   writeTextToScreen("DAQ:", 360, 100, 3, White);
 
@@ -288,7 +285,7 @@ void toggleDAQStatus(){
   tft.fillCircle(445, 110, 11, White);
 
   // Color in status light
-  if(DAQStatus == true){
+  if(on){
     tft.fillCircle(445, 110, 7, Green);
   } else {
     tft.fillCircle(445, 110, 7, Red);
@@ -399,7 +396,11 @@ void loop(){
     }
     case DAQStart_ID:
     {
-      toggleDAQStatus();
+      if(serialData[1] > 0){
+        setDAQStatus(true);
+      } else {
+        setDAQStatus(false);
+      }
       break;
     }
     default:

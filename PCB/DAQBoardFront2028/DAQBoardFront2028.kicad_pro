@@ -507,7 +507,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "DAQBoardFront.kicad_pro",
+    "filename": "DAQBoardFront2028.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -674,8 +674,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "DAQBoardFront.kicad_sch",
-        "name": "DAQBoardFront",
+        "filename": "DAQBoardFront2028.kicad_sch",
+        "name": "DAQBoardFront2028",
         "uuid": "b8c14199-b7a8-42b0-9649-393d2e0c6b59"
       }
     ],
@@ -685,7 +685,7 @@
   "sheets": [
     [
       "b8c14199-b7a8-42b0-9649-393d2e0c6b59",
-      "DAQBoardFront"
+      "DAQBoardFront2028"
     ]
   ],
   "text_variables": {},

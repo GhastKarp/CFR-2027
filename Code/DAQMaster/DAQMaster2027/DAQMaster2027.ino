@@ -1,5 +1,7 @@
 #include <ESP32-TWAI-CAN.hpp>
 #include <SoftwareSerial.h>
+#include <SPI.h>
+#include <SD.h>
 
 // Pin Assignments
 
@@ -14,6 +16,80 @@
 #define SD_CLK           18
 #define SD_MISO          19
 #define SD_MOSI          23
+
+// -------------------
+
+
+// SD Card SPI Variables
+
+bool sdCardInitialized = false;
+const unsigned long SD_Init_Timeout = 500; // ms
+
+File dataFile;
+char dataBuffer[512]; // 512-character-long buffer to write to SD card
+int dataBufferPosition = 0;
+
+bool collectingData = false;
+
+const String sdDataHeaders[22] = {
+  "FLSus"/*0*/, "FRSus"/*1*/, "RLSus"/*2*/, "RRSus"/*3*/,
+  "FLSpeed"/*4*/, "FRSpeed"/*5*/, "RLSpeed"/*6*/, "RRSpeed"/*7*/,
+  "Steering"/*8*/,
+  "RPM"/*9*/,
+  "ECT"/*10*/,
+  "BattVolt"/*11*/,
+  "OilP"/*12*/,
+  "Gear"/*13*/,
+  "Brake"/*14*/,
+  "FAccX"/*15*/, "FAccY"/*16*/, "FAccZ"/*17*/,
+  "RAccX"/*18*/, "RAccY"/*19*/, "RAccZ"/*20*/,
+  ""/*21*/
+}
+
+uint8_t currentDAQProfile[21] = {
+  0, 1, 2, 3,
+  4, 5, 6, 7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15, 16, 17,
+  18, 19, 20
+}
+
+// -------------------
+
+
+// Local Variable Assignments
+
+float FLSus = 0.0;
+float FRSus = 0.0;
+float RLSus = 0.0;
+float RRSus = 0.0;
+
+uint8_t FLSpeed = 0;
+uint8_t FRSpeed = 0;
+uint8_t RLSpeed = 0;
+uint8_t RRSpeed = 0;
+
+float SteeringAngle = 0.0;
+uint16_t RPMVal = 0;
+float ECTVal = 0.0;
+float TPS = 0.0;
+float BattVolt = 0.0;
+bool OilP = false;
+uint8_t GearVal = 0;
+
+float FAccX;
+float FAccY;
+float FAccZ;
+
+float RAccX;
+float RAccY;
+float RAccZ;
 
 // -------------------
 
@@ -101,7 +177,8 @@ void setup() {
     Serial.println("CAN bus failed to initialize");
   }
 
-
+  // Initialize SD Card
+  startSDCard();
 
   // Pinmode Assignments
   pinMode(DAQ_BUTTON_PIN, INPUT);
@@ -110,8 +187,6 @@ void setup() {
 }
 
 
-
-bool collectingData = false;
 
 bool prevDAQButtonState = false;
 bool buttonDebouncePeriod = false;
@@ -148,14 +223,22 @@ void loop() {
 
     // Button was held long enough to activate data collection
     if(loopTime > (buttonPressStartTime + DAQ_Button_Hold_Millis)){
-      // Update local variable
-      collectingData = !collectingData;
+
+      // Start or stop recording data to SD
+      if(collectingData){
+        // Stop sending data to SD card
+        stopRecordingSDData();
+        // Send DAQ toggle message to dash
+        writeSerialData(DAQTOGGLE, 0);
+      } else {
+        // Start sending data to SD card
+        startRecordingSDData();
+        // Send DAQ toggle message to dash
+        writeSerialData(DAQTOGGLE, 1);
+      }
 
       // Send DAQ toggle to CAN bus
       sendCANMessage(DATA_REQUEST_CAN_ID, nullSetCAN);
-
-      // Send DAQ toggle message to dash
-      writeSerialData(DAQTOGGLE, nullSetSerial);
 
     } else { // Standard Button Press
       // Send button press message to dash
@@ -163,6 +246,9 @@ void loop() {
     }
   }
 
+
+  // Temporary receive variables
+  bool neutral = true;
 
   // CAN receive logic
   if(ESP32Can.readFrame(rxFrame, CAN_RX_Timeout)){
@@ -174,35 +260,19 @@ void loop() {
       Serial.println("PE6");
 
       // Reconstruct data
-      float batteryVolt = (float)(rxFrame.data[1] << 8 | rxFrame.data[0]) * 0.01;
-      float ectTemp = (float)(rxFrame.data[5] << 8 | rxFrame.data[4]) * 0.1;
-
-      // Send to dash over serial comms
-      uint8_t byteArrayBatt[] = {rxFrame.data[1], rxFrame.data[0]};
-      writeSerialData(BATTERYVOLTS, byteArrayBatt);
-
-      // Data logger
-      if(collectingData){
-
-      }
+      BattVolt = (float)(rxFrame.data[1] << 8 | rxFrame.data[0]) * 0.01;
+      ECTVal = (float)(rxFrame.data[5] << 8 | rxFrame.data[4]) * 0.1;
       
-    } else if(rxFrame.identifier == PE4_CAN_ID){
-      Serial.println("PE4");
+    } else if(rxFrame.identifier == PE4_CAN_ID){ // Oil Pressure & Neutral
+
+      OilP = ((uint16_t)(rxFrame.data[1]) << 8) | (uint16_t)(rxFrame.data[0]) < 32e3; // Less than 2.5V (digital hysteresis)
+      neutral = ((uint16_t)(rxFrame.data[3]) << 8) | (uint16_t)(rxFrame.data[2]) > 32e3; // Greater than 2.5V (digital hysteresis)
+      
     } else if(rxFrame.identifier == PE1_CAN_ID){ // RPM & TPS
-      Serial.println("PE1");
-
+      
       // Reconstruct data
-      uint16_t rpm = ((uint16_t)(rxFrame.data[1]) << 8) | (uint16_t)(rxFrame.data[0]);
-      float tps = (float)(rxFrame.data[3] << 8 | rxFrame.data[2]) * 0.1;
-
-      // Send to dash over serial comms
-      uint8_t byteArrayRPM[] = {rxFrame.data[1], rxFrame.data[0]};
-      writeSerialData(RPM, byteArrayRPM);
-
-      // Data logger
-      if(collectingData){
-
-      }
+      RPMVal = ((uint16_t)(rxFrame.data[1]) << 8) | (uint16_t)(rxFrame.data[0]);
+      TPS = (float)(rxFrame.data[3] << 8 | rxFrame.data[2]) * 0.1;
 
     } else {
       //Serial.println("Error in identifying CAN message");
@@ -212,10 +282,27 @@ void loop() {
   }
 
 
-  // Transmit RPM Logic
-  uint16_t rpm = 5;
-  uint8_t rpmData[] = {(uint8_t)(rpm>>8), (uint8_t)(rpm)};
-  writeSerialData(RPM, rpmData);
+  // Gear back-calculation
+
+
+
+  // Transmit Data to Dashboard
+  uint8_t byteArrayBatt[] = {(uint8_t)((uint16_t)(BattVolt * 100) >> 8), (uint8_t)(BattVolt * 100)};
+  writeSerialData(BATTERYVOLTS, byteArrayBatt);
+
+  uint8_t byteArrayRPM[] = {(uint8_t)(RPMVal >> 8), (uint8_t)(RPMVal)};
+  writeSerialData(RPM, byteArrayRPM);
+
+  uint8_t byteArrayECT[] = {(uint8_t)(ECTVal * 10 >> 8), (uint8_t)(ECTVal)};
+  writeSerialData(ECT, byteArrayECT);
+
+  writeSerialData(Gear, GearVal);
+
+
+  // Data logger
+  if(collectingData){
+
+  }
 
   // Prev values refresh
   prevDAQButtonState = DAQButtonState;
@@ -321,6 +408,101 @@ bool sendCANMessage(uint32_t identifier, uint8_t data[8]){
   }
 
   return ESP32Can.writeFrame(txFrame);
+}
+
+// Set up SD card communications
+void startSDCard(){
+
+  if(sdCardInitialized){
+    Serial.println("SD Card already initialized");
+    return;
+  }
+  Serial.print("Initializing SD card...");
+
+  // Set up SPI connections in accordance w/ESP32-WROOM
+  SPI.setMOSI(23);
+  SPI.setMISO(19);
+  SPI.setSCK(18);
+
+  // Init timeout logic
+  unsigned long sdCardTimeoutTime = millis() + SD_Init_Timeout;
+  while(!SD.begin()){
+    if(millis() > sdCardTimeoutTime){
+      Serial.println("SD Card failed to initialize");
+      return;
+    }
+  }
+
+  Serial.println("SD Card initialized successfully");
+  sdCardInitialized = true;
+
+  return;
+}
+
+// Start recording data to SD card
+void startRecordingSDData() {
+
+  // Block comms if SD card is not initialized
+  if (!sdCardInitialized) {
+    Serial.println("Recording blocked: SD not ready");
+    return;
+  }
+
+  // Generate a new file name
+  char filenameChars[24];
+  unsigned int count = 0;
+  while (true) {
+    snprintf(filenameChars, sizeof(filenameChars), "DAQ%03u.csv", count);
+    if (!SD.exists(filenameChars)) break;
+    count++;
+  }
+  String filename = String(filenameChars);
+  Serial.print("Creating ");
+  Serial.println(fileName);
+
+  // Attempt to open the file for write
+  dataFile = SD.open(fileName.c_str(), FILE_WRITE);
+  if (!dataFile) {
+    Serial.println("File open FAILED");
+    sdCardInitialized = false;
+    return;
+  }
+
+  // Print header line
+  dataBufferPosition = 0;
+  dataFile.print("Time_us,");
+  for(int i = 0; i < 21; i++){
+    dataFile.print(sdDataHeaders[currentDAQProfile[i]]);
+  }
+  dataFile.println("");
+  dataFile.flush();
+
+  Serial.println("Recording STARTED");
+  collectingData = true;
+
+  return;
+}
+
+void stopRecordingSDData(){
+  if (!collectingData) return;
+
+  writeBufferToSD();
+  //appendZerosToDataFile();
+
+  if (dataFile) {
+    dataFile.close();
+  }
+
+  collectingData = false;
+  Serial.println("Recording STOPPED");
+}
+
+void writeBufferToSD() {
+  if (dataFile && dataBufferPosition > 0) {
+    dataFile.write(dataBuffer, dataBufferPosition);
+    dataFile.flush();
+    dataBufferPosition = 0;
+  }
 }
 
 // ------------------------------------------------------------

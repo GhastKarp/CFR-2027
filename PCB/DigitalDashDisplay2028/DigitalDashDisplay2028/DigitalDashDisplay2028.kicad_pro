@@ -491,7 +491,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "DigitalDashDisplay2027.kicad_pro",
+    "filename": "DigitalDashDisplay2028.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -658,8 +658,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "DigitalDashDisplay2027.kicad_sch",
-        "name": "DigitalDashDisplay2027",
+        "filename": "DigitalDashDisplay2028.kicad_sch",
+        "name": "DigitalDashDisplay2028",
         "uuid": "fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
       }
     ],
@@ -669,7 +669,7 @@
   "sheets": [
     [
       "fd3c9ef8-c48c-474c-8aa9-920e9693aa71",
-      "DigitalDashDisplay2027"
+      "DigitalDashDisplay2028"
     ]
   ],
   "text_variables": {},

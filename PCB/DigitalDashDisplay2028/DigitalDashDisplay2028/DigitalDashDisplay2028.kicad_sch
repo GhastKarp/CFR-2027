@@ -5771,6 +5771,16 @@
 	)
 	(wire
 		(pts
+			(xy 222.25 34.29) (xy 232.41 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "142f070d-e039-4e69-98e1-b9928f729e52")
+	)
+	(wire
+		(pts
 			(xy 40.64 90.17) (xy 40.64 95.25)
 		)
 		(stroke
@@ -5991,16 +6001,6 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 119.38) (xy 80.01 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4b1d97ea-36a7-49d4-8ebc-dd76fcde794c")
-	)
-	(wire
-		(pts
 			(xy 120.65 127) (xy 130.81 127)
 		)
 		(stroke
@@ -6038,6 +6038,16 @@
 			(type default)
 		)
 		(uuid "5163b96c-60a9-4632-a2f8-ca25cec0159f")
+	)
+	(wire
+		(pts
+			(xy 222.25 41.91) (xy 232.41 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "51af2158-3779-428f-b5c6-ae133f233fad")
 	)
 	(wire
 		(pts
@@ -6081,6 +6091,16 @@
 	)
 	(wire
 		(pts
+			(xy 73.66 127) (xy 80.01 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58dafb98-471c-476d-a9fd-1fef4f12c93d")
+	)
+	(wire
+		(pts
 			(xy 128.27 104.14) (xy 133.35 104.14)
 		)
 		(stroke
@@ -6098,16 +6118,6 @@
 			(type default)
 		)
 		(uuid "5c2a7a38-4d5b-47d7-80f9-ac40bd5274c4")
-	)
-	(wire
-		(pts
-			(xy 222.25 39.37) (xy 232.41 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5f675c59-296d-4209-b903-c19cd5751335")
 	)
 	(wire
 		(pts
@@ -6371,16 +6381,6 @@
 	)
 	(wire
 		(pts
-			(xy 222.25 36.83) (xy 232.41 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "882d298c-5a09-41b0-b102-777d8928da54")
-	)
-	(wire
-		(pts
 			(xy 30.48 151.13) (xy 29.21 151.13)
 		)
 		(stroke
@@ -6438,6 +6438,16 @@
 			(type default)
 		)
 		(uuid "9ae515e6-b86e-46f7-a679-80879b3a99ea")
+	)
+	(wire
+		(pts
+			(xy 73.66 119.38) (xy 80.01 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f7a3d3b-3e96-42ac-9450-dd3ef5ffac11")
 	)
 	(wire
 		(pts
@@ -6558,16 +6568,6 @@
 			(type default)
 		)
 		(uuid "b6a8ac62-9987-4c8c-9cb5-a000cf0ec10d")
-	)
-	(wire
-		(pts
-			(xy 73.66 127) (xy 80.01 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b8ae1d61-2a4a-42a3-ba7b-0c3ebf775d55")
 	)
 	(wire
 		(pts
@@ -20613,7 +20613,7 @@
 		(uuid "3007c99c-4d25-470f-919e-d380d77ca9c6")
 	)
 	(label "TIn_EOut"
-		(at 232.41 36.83 180)
+		(at 232.41 34.29 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20633,7 +20633,7 @@
 		(uuid "4683e343-d3cf-4d5d-a534-5b340144a31d")
 	)
 	(label "CANRx"
-		(at 73.66 119.38 0)
+		(at 73.66 127 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20943,7 +20943,7 @@
 		(uuid "b547d3c2-7d4d-4528-8169-c8d9ebbc6000")
 	)
 	(label "TOut_EIn"
-		(at 232.41 39.37 180)
+		(at 232.41 41.91 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20983,7 +20983,7 @@
 		(uuid "c0fce161-ddf7-4a3a-8736-b1eaeaaed4bd")
 	)
 	(label "CANTx"
-		(at 73.66 127 0)
+		(at 73.66 119.38 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -21183,7 +21183,7 @@
 			(uuid "32ac9850-15d8-47c9-adcf-19b53e53dc86")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R11")
 					(unit 1)
@@ -21350,7 +21350,7 @@
 			(uuid "d65781ca-e806-4bdd-b59a-758b988caf6d")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R10")
 					(unit 1)
@@ -21516,7 +21516,7 @@
 			(uuid "d36d43b6-9efc-40bd-bf33-ffa9e3694d7c")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "L1")
 					(unit 1)
@@ -21597,7 +21597,7 @@
 			(uuid "bd757a0f-083e-4d7d-b01d-791475423cf6")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R7")
 					(unit 1)
@@ -21678,7 +21678,7 @@
 			(uuid "617061ce-20ed-4931-977a-ac5ce69feef0")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R6")
 					(unit 1)
@@ -21759,7 +21759,7 @@
 			(uuid "3dba8da3-bcf4-498e-a90e-20a77f8ba8bd")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "C2")
 					(unit 1)
@@ -21841,7 +21841,7 @@
 			(uuid "824ac1cb-6de8-4c9f-a6f9-3072dc08fe59")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R4")
 					(unit 1)
@@ -21930,7 +21930,7 @@
 			(uuid "a255d271-ede0-490c-b3ed-75af4999e71e")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "T2")
 					(unit 1)
@@ -22047,7 +22047,7 @@
 			(uuid "2e61c467-4ae8-4626-ab98-bdf98a17e3ae")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "ILI1")
 					(unit 1)
@@ -22213,7 +22213,7 @@
 			(uuid "63cb314e-411c-44d5-80c2-0a1a2998407e")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R1")
 					(unit 1)
@@ -22312,7 +22312,7 @@
 			(uuid "7c9604ff-8acf-4310-896b-bb72b087f4fc")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "U3")
 					(unit 1)
@@ -22455,7 +22455,7 @@
 			(uuid "ca179381-c919-484e-938b-a8fabe403d0c")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "C4")
 					(unit 1)
@@ -22554,7 +22554,7 @@
 			(uuid "3d439c12-34f6-4a84-bb4c-5382fbd7db51")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "U2")
 					(unit 1)
@@ -22631,7 +22631,7 @@
 			(uuid "be997f36-f130-4c75-8152-efb57c289c66")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "#PWR015")
 					(unit 1)
@@ -22798,7 +22798,7 @@
 			(uuid "d0997718-739a-4cc1-822a-96c503a11880")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R9")
 					(unit 1)
@@ -22879,7 +22879,7 @@
 			(uuid "23cb8263-76c6-4fc0-ac5b-1a60b3efdcec")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R5")
 					(unit 1)
@@ -23043,7 +23043,7 @@
 			(uuid "f915f8b8-d69b-446f-9b57-1442c5186e72")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "U4")
 					(unit 1)
@@ -23210,7 +23210,7 @@
 			(uuid "30e40eab-09d0-408e-a8d2-81a873fca72a")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R12")
 					(unit 1)
@@ -23292,7 +23292,7 @@
 			(uuid "eb40ebcb-5bee-4729-9a15-f09f928ed8ec")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R13")
 					(unit 1)
@@ -23374,7 +23374,7 @@
 			(uuid "ed030df1-1932-4155-a27a-596b242fffae")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R3")
 					(unit 1)
@@ -23456,7 +23456,7 @@
 			(uuid "180309ec-93ce-4a9f-aa9b-e621d3669d2e")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R8")
 					(unit 1)
@@ -23624,7 +23624,7 @@
 			(uuid "2c4ee1d0-a28c-4b98-b30e-b12c57351028")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "C1")
 					(unit 1)
@@ -23860,7 +23860,7 @@
 			(uuid "eb11d47c-116b-4404-9e77-ec8b1b85a9f7")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "U1")
 					(unit 1)
@@ -23960,7 +23960,7 @@
 			(uuid "8e51abe4-9ee9-40e0-9776-2239295d0098")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "U5")
 					(unit 1)
@@ -24104,7 +24104,7 @@
 			(uuid "dc4c6c5d-5a7c-400c-ae3b-89211ece5586")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R2")
 					(unit 1)
@@ -24281,7 +24281,7 @@
 			(uuid "a6bdf03f-6428-44fd-9f77-12190a23553c")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "IC2")
 					(unit 1)
@@ -24368,7 +24368,7 @@
 			(uuid "f6cb8883-23ce-4992-b506-3cef44a298dc")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "T1")
 					(unit 1)
@@ -24511,7 +24511,7 @@
 			(uuid "4f22e0f9-f42f-47f6-8457-ae033449d142")
 		)
 		(instances
-			(project "DigitalDashDisplay2027"
+			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "C3")
 					(unit 1)
