@@ -44,7 +44,7 @@ const String sdDataHeaders[22] = {
   "FAccX"/*15*/, "FAccY"/*16*/, "FAccZ"/*17*/,
   "RAccX"/*18*/, "RAccY"/*19*/, "RAccZ"/*20*/,
   ""/*21*/
-}
+};
 
 uint8_t currentDAQProfile[21] = {
   0, 1, 2, 3,
@@ -58,7 +58,7 @@ uint8_t currentDAQProfile[21] = {
   14,
   15, 16, 17,
   18, 19, 20
-}
+};
 
 // -------------------
 
@@ -100,6 +100,7 @@ const unsigned long button_Debounce_Millis = 50;
 const unsigned long DAQ_Button_Hold_Millis = 1000;
 
 uint8_t nullSetSerial[] = {0,0};
+uint8_t oneSerial[] = {1,0};
 uint8_t nullSetCAN[] = {0,0,0,0,0,0,0,0};
 
 const unsigned long serialWriteTimeout = 100; // ms
@@ -229,12 +230,12 @@ void loop() {
         // Stop sending data to SD card
         stopRecordingSDData();
         // Send DAQ toggle message to dash
-        writeSerialData(DAQTOGGLE, 0);
+        writeSerialData(DAQTOGGLE, nullSetSerial);
       } else {
         // Start sending data to SD card
         startRecordingSDData();
         // Send DAQ toggle message to dash
-        writeSerialData(DAQTOGGLE, 1);
+        writeSerialData(DAQTOGGLE, oneSerial);
       }
 
       // Send DAQ toggle to CAN bus
@@ -293,10 +294,11 @@ void loop() {
   uint8_t byteArrayRPM[] = {(uint8_t)(RPMVal >> 8), (uint8_t)(RPMVal)};
   writeSerialData(RPM, byteArrayRPM);
 
-  uint8_t byteArrayECT[] = {(uint8_t)(ECTVal * 10 >> 8), (uint8_t)(ECTVal)};
+  uint8_t byteArrayECT[] = {(uint8_t)((uint16_t)ECTVal * 10 >> 8), (uint8_t)(ECTVal)};
   writeSerialData(ECT, byteArrayECT);
 
-  writeSerialData(Gear, GearVal);
+  uint8_t byteArrayGear[] = {GearVal, 0};
+  writeSerialData(GEAR, byteArrayGear);
 
 
   // Data logger
@@ -419,10 +421,9 @@ void startSDCard(){
   }
   Serial.print("Initializing SD card...");
 
-  // Set up SPI connections in accordance w/ESP32-WROOM
-  SPI.setMOSI(23);
-  SPI.setMISO(19);
-  SPI.setSCK(18);
+  // Set up SPI connections in accordance w/ESP32-WROOM devkit
+  //        SCK  MISO MOSI SS
+  SPI.begin(18,  19,  23,  5);
 
   // Init timeout logic
   unsigned long sdCardTimeoutTime = millis() + SD_Init_Timeout;
@@ -458,10 +459,10 @@ void startRecordingSDData() {
   }
   String filename = String(filenameChars);
   Serial.print("Creating ");
-  Serial.println(fileName);
+  Serial.println(filename);
 
   // Attempt to open the file for write
-  dataFile = SD.open(fileName.c_str(), FILE_WRITE);
+  dataFile = SD.open(filename.c_str(), FILE_WRITE);
   if (!dataFile) {
     Serial.println("File open FAILED");
     sdCardInitialized = false;

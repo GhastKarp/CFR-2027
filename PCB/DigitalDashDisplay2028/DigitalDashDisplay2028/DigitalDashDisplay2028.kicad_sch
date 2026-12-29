@@ -5590,6 +5590,12 @@
 		(uuid "13fe1a02-b94c-42e0-b1c3-72ebe60e95dc")
 	)
 	(junction
+		(at 163.83 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1a8ddbaa-a4c5-4f94-9a85-e15c6bf98e8c")
+	)
+	(junction
 		(at 35.56 104.14)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5600,6 +5606,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2cdc06a3-ad1f-4834-a8fe-03dbb8521e34")
+	)
+	(junction
+		(at 163.83 104.14)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "377f3313-aa0f-4103-be75-6b44fbd176bf")
 	)
 	(junction
 		(at 186.69 64.77)
@@ -5644,12 +5656,6 @@
 		(uuid "66674a51-0e91-46fe-9695-a4751b046160")
 	)
 	(junction
-		(at 133.35 104.14)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6de49bbd-e052-4e19-8775-b582e0ff4fa9")
-	)
-	(junction
 		(at 87.63 170.18)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5662,10 +5668,10 @@
 		(uuid "8cf82782-e9ca-4f67-96d7-1241335826b1")
 	)
 	(junction
-		(at 133.35 124.46)
+		(at 163.83 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a900c562-4d78-4fb7-bbcf-07763d78e7f6")
+		(uuid "be72ea91-decd-4f6f-a081-6ec8ff7cb5fc")
 	)
 	(junction
 		(at 40.64 104.14)
@@ -5679,15 +5685,19 @@
 		(color 0 0 0 0)
 		(uuid "d1a15440-e425-49ec-b116-ec7cd291dffc")
 	)
-	(junction
-		(at 133.35 114.3)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e0449a10-6e34-48bc-bef5-27994312e2a7")
-	)
 	(no_connect
 		(at 213.36 130.81)
 		(uuid "4b9a9f5f-3e50-4063-a975-d78d9f07f649")
+	)
+	(wire
+		(pts
+			(xy 194.31 115.57) (xy 213.36 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00da67f5-4c35-4334-9bde-632c7bba8aec")
 	)
 	(wire
 		(pts
@@ -5708,6 +5718,16 @@
 			(type default)
 		)
 		(uuid "02db14c0-62ca-4777-8bd1-fede58af0146")
+	)
+	(wire
+		(pts
+			(xy 134.62 124.46) (xy 146.05 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0782d1c7-3187-4378-930b-9c7fd68ed744")
 	)
 	(wire
 		(pts
@@ -5738,6 +5758,16 @@
 			(type default)
 		)
 		(uuid "0c50673e-e2d3-4075-b396-444262475bc1")
+	)
+	(wire
+		(pts
+			(xy 163.83 104.14) (xy 172.72 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d29e1f0-7742-4882-b385-d8e3bfca8718")
 	)
 	(wire
 		(pts
@@ -5791,13 +5821,13 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 119.38) (xy 213.36 119.38)
+			(xy 163.83 114.3) (xy 163.83 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "16c819be-a11d-4a5f-adb7-420f83731bf5")
+		(uuid "16b719c7-e878-408d-b026-04581a7124f5")
 	)
 	(wire
 		(pts
@@ -5861,26 +5891,6 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 114.3) (xy 133.35 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1efbf15e-0e9f-4470-a99c-3b915b800c54")
-	)
-	(wire
-		(pts
-			(xy 77.47 27.94) (xy 92.71 27.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "20042720-c4a1-4bed-b155-3ad6c9be36f3")
-	)
-	(wire
-		(pts
 			(xy 222.25 44.45) (xy 232.41 44.45)
 		)
 		(stroke
@@ -5891,7 +5901,7 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 67.31) (xy 48.26 67.31)
+			(xy 33.02 67.31) (xy 43.18 67.31)
 		)
 		(stroke
 			(width 0)
@@ -5941,6 +5951,16 @@
 	)
 	(wire
 		(pts
+			(xy 185.42 119.38) (xy 181.61 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c1673e0-344e-4523-8553-8ab0c8834d74")
+	)
+	(wire
+		(pts
 			(xy 35.56 104.14) (xy 35.56 105.41)
 		)
 		(stroke
@@ -5961,13 +5981,63 @@
 	)
 	(wire
 		(pts
-			(xy 148.59 83.82) (xy 158.75 83.82)
+			(xy 93.98 109.22) (xy 93.98 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3756dd4f-b284-48a0-a30c-4876239b9913")
+	)
+	(wire
+		(pts
+			(xy 163.83 114.3) (xy 168.91 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "381beaaf-0d2d-4951-ad39-330306c42603")
+	)
+	(wire
+		(pts
+			(xy 50.8 27.94) (xy 50.8 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "381d089e-b69e-4c55-b1ec-746f0c2bc5e2")
+	)
+	(wire
+		(pts
+			(xy 148.59 83.82) (xy 161.29 83.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "38ebcbff-3a7b-4a29-b710-ddf660f79c36")
+	)
+	(wire
+		(pts
+			(xy 179.07 72.39) (xy 189.23 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b3a1e42-3384-4069-b981-512d6118c522")
+	)
+	(wire
+		(pts
+			(xy 85.09 116.84) (xy 85.09 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3cdcb050-97bb-40ff-9e7d-c82704f58c4e")
 	)
 	(wire
 		(pts
@@ -5981,6 +6051,26 @@
 	)
 	(wire
 		(pts
+			(xy 179.07 64.77) (xy 186.69 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "456e12d8-858f-436e-bcdf-2c7e5e49ae6a")
+	)
+	(wire
+		(pts
+			(xy 33.02 63.5) (xy 43.18 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "466f1725-5bc0-4aac-afd0-388958cdda1f")
+	)
+	(wire
+		(pts
 			(xy 62.23 151.13) (xy 62.23 158.75)
 		)
 		(stroke
@@ -5991,7 +6081,17 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 124.46) (xy 162.56 124.46)
+			(xy 85.09 38.1) (xy 85.09 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "486a5665-b34a-423c-8d71-6266ae9f385b")
+	)
+	(wire
+		(pts
+			(xy 156.21 124.46) (xy 163.83 124.46)
 		)
 		(stroke
 			(width 0)
@@ -6001,7 +6101,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 127) (xy 130.81 127)
+			(xy 134.62 127) (xy 144.78 127)
 		)
 		(stroke
 			(width 0)
@@ -6021,7 +6121,7 @@
 	)
 	(wire
 		(pts
-			(xy 184.15 67.31) (xy 194.31 67.31)
+			(xy 189.23 67.31) (xy 194.31 67.31)
 		)
 		(stroke
 			(width 0)
@@ -6051,7 +6151,7 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 104.14) (xy 162.56 104.14)
+			(xy 156.21 104.14) (xy 163.83 104.14)
 		)
 		(stroke
 			(width 0)
@@ -6091,17 +6191,17 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 127) (xy 80.01 127)
+			(xy 163.83 124.46) (xy 172.72 124.46)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "58dafb98-471c-476d-a9fd-1fef4f12c93d")
+		(uuid "555f89a1-02da-4bdd-8d14-ea28bb28f6d9")
 	)
 	(wire
 		(pts
-			(xy 128.27 104.14) (xy 133.35 104.14)
+			(xy 139.7 104.14) (xy 146.05 104.14)
 		)
 		(stroke
 			(width 0)
@@ -6181,7 +6281,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 106.68) (xy 120.65 109.22)
+			(xy 134.62 106.68) (xy 134.62 109.22)
 		)
 		(stroke
 			(width 0)
@@ -6191,13 +6291,33 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 115.57) (xy 213.36 115.57)
+			(xy 77.47 116.84) (xy 77.47 124.46)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6f8e1060-85d9-40d0-afc8-3809c7c17cb7")
+		(uuid "6f8a4235-2625-4d44-87a7-2cbc43811220")
+	)
+	(wire
+		(pts
+			(xy 184.15 115.57) (xy 186.69 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70e0fc44-2e97-45b0-a065-4341073ed974")
+	)
+	(wire
+		(pts
+			(xy 76.2 25.4) (xy 92.71 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7168e4f2-8d73-4dc9-afec-f8d89244230b")
 	)
 	(wire
 		(pts
@@ -6221,7 +6341,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 121.92) (xy 80.01 121.92)
+			(xy 85.09 121.92) (xy 93.98 121.92)
 		)
 		(stroke
 			(width 0)
@@ -6238,16 +6358,6 @@
 			(type default)
 		)
 		(uuid "79ed17f3-e884-4014-9778-1366ab65eddf")
-	)
-	(wire
-		(pts
-			(xy 180.34 64.77) (xy 186.69 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a491fad-f86c-41c5-a39a-8fc33ea4f087")
 	)
 	(wire
 		(pts
@@ -6281,7 +6391,7 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 121.92) (xy 120.65 121.92)
+			(xy 139.7 121.92) (xy 134.62 121.92)
 		)
 		(stroke
 			(width 0)
@@ -6298,16 +6408,6 @@
 			(type default)
 		)
 		(uuid "7f4df54b-cf14-425a-a93c-296258e6c77f")
-	)
-	(wire
-		(pts
-			(xy 77.47 25.4) (xy 92.71 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "81a45fb5-84ae-453b-807b-ef0443af49c2")
 	)
 	(wire
 		(pts
@@ -6421,6 +6521,16 @@
 	)
 	(wire
 		(pts
+			(xy 165.1 86.36) (xy 161.29 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9979b6bf-658c-44dc-890c-ba6bfaf4c0b5")
+	)
+	(wire
+		(pts
 			(xy 33.02 55.88) (xy 41.91 55.88)
 		)
 		(stroke
@@ -6431,23 +6541,13 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 124.46) (xy 80.01 124.46)
+			(xy 77.47 124.46) (xy 93.98 124.46)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "9ae515e6-b86e-46f7-a679-80879b3a99ea")
-	)
-	(wire
-		(pts
-			(xy 73.66 119.38) (xy 80.01 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f7a3d3b-3e96-42ac-9450-dd3ef5ffac11")
 	)
 	(wire
 		(pts
@@ -6461,6 +6561,16 @@
 	)
 	(wire
 		(pts
+			(xy 165.1 78.74) (xy 158.75 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a042d305-d833-40a3-b11f-a518ad47c1f8")
+	)
+	(wire
+		(pts
 			(xy 130.81 168.91) (xy 142.24 168.91)
 		)
 		(stroke
@@ -6471,7 +6581,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 116.84) (xy 120.65 119.38)
+			(xy 134.62 116.84) (xy 134.62 119.38)
 		)
 		(stroke
 			(width 0)
@@ -6488,16 +6598,6 @@
 			(type default)
 		)
 		(uuid "aa32b94b-952c-4e5e-b116-66f6c027b4c4")
-	)
-	(wire
-		(pts
-			(xy 133.35 111.76) (xy 133.35 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ab7c0a64-e3c7-4673-a16e-976904d836f8")
 	)
 	(wire
 		(pts
@@ -6518,6 +6618,16 @@
 			(type default)
 		)
 		(uuid "afcfdc76-d3fe-470c-9fe7-62fb391ae704")
+	)
+	(wire
+		(pts
+			(xy 73.66 127) (xy 93.98 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b261afdf-0a58-4154-b079-c85519ac55a7")
 	)
 	(wire
 		(pts
@@ -6611,6 +6721,16 @@
 	)
 	(wire
 		(pts
+			(xy 161.29 86.36) (xy 161.29 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c13567a5-f3aa-4fb9-afa6-4dc7922db719")
+	)
+	(wire
+		(pts
 			(xy 77.47 48.26) (xy 92.71 48.26)
 		)
 		(stroke
@@ -6618,26 +6738,6 @@
 			(type default)
 		)
 		(uuid "c1f18d34-c242-4a08-9a71-172fba53e1ba")
-	)
-	(wire
-		(pts
-			(xy 33.02 36.83) (xy 41.91 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c54bf120-a7cc-4a2c-a3b0-961297479e8a")
-	)
-	(wire
-		(pts
-			(xy 33.02 48.26) (xy 41.91 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c562e911-bb03-4974-8361-0789cdc0fa65")
 	)
 	(wire
 		(pts
@@ -6691,13 +6791,53 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 40.64) (xy 48.26 40.64)
+			(xy 163.83 111.76) (xy 163.83 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd9b34ce-c95d-4a21-bd98-6947e783fdbc")
+	)
+	(wire
+		(pts
+			(xy 33.02 40.64) (xy 43.18 40.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "cdeebf7d-5756-4ac5-8e34-bb5887d7b41e")
+	)
+	(wire
+		(pts
+			(xy 158.75 78.74) (xy 158.75 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d13d4e08-ab50-45a3-84d4-8206bfd75b6e")
+	)
+	(wire
+		(pts
+			(xy 76.2 35.56) (xy 76.2 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d27c6410-baa3-473a-8849-5599ef3c6960")
+	)
+	(wire
+		(pts
+			(xy 189.23 72.39) (xy 189.23 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d818e586-e8f5-439e-a2de-7324e6f6ed5e")
 	)
 	(wire
 		(pts
@@ -6721,16 +6861,6 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 104.14) (xy 133.35 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dc9c7076-6b64-4160-9574-7dd111ad80f7")
-	)
-	(wire
-		(pts
 			(xy 33.02 120.65) (xy 38.1 120.65)
 		)
 		(stroke
@@ -6738,16 +6868,6 @@
 			(type default)
 		)
 		(uuid "dd5726cd-64ef-415b-965c-acd5040c6443")
-	)
-	(wire
-		(pts
-			(xy 144.78 124.46) (xy 133.35 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dd72bf8f-33cc-46a8-8a89-53a0104085e2")
 	)
 	(wire
 		(pts
@@ -6761,13 +6881,13 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 63.5) (xy 48.26 63.5)
+			(xy 33.02 36.83) (xy 44.45 36.83)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "dec83071-9dfd-4a2a-b28b-4c87dbcafdb4")
+		(uuid "e0c94048-4b0e-472b-ae8c-7eca98ffaf3c")
 	)
 	(wire
 		(pts
@@ -6788,6 +6908,16 @@
 			(type default)
 		)
 		(uuid "e1c1d7fb-9210-439f-9712-6096d65a36e6")
+	)
+	(wire
+		(pts
+			(xy 85.09 27.94) (xy 92.71 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e22a51a8-a440-4c1c-9d78-0cef0a0d76fd")
 	)
 	(wire
 		(pts
@@ -6831,6 +6961,16 @@
 	)
 	(wire
 		(pts
+			(xy 44.45 27.94) (xy 44.45 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e82eedea-2aed-4745-bd96-bf3d4df96e03")
+	)
+	(wire
+		(pts
 			(xy 53.34 170.18) (xy 53.34 172.72)
 		)
 		(stroke
@@ -6861,13 +7001,23 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 114.3) (xy 138.43 114.3)
+			(xy 73.66 116.84) (xy 73.66 119.38)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ed01be33-d698-4ff8-8cfb-bc566f95d988")
+		(uuid "eda61c42-a6f4-4695-ad49-a4a45763511f")
+	)
+	(wire
+		(pts
+			(xy 50.8 36.83) (xy 50.8 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eda664d4-ff5f-403f-a018-5b34fe7bd5ea")
 	)
 	(wire
 		(pts
@@ -6881,7 +7031,17 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 104.14) (xy 128.27 121.92)
+			(xy 193.04 119.38) (xy 213.36 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f074644e-069b-4ee3-85cd-641b19815b0c")
+	)
+	(wire
+		(pts
+			(xy 139.7 104.14) (xy 139.7 121.92)
 		)
 		(stroke
 			(width 0)
@@ -6891,13 +7051,13 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 124.46) (xy 133.35 124.46)
+			(xy 50.8 48.26) (xy 33.02 48.26)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f5673a83-9b07-4552-9d09-1294b7a6da14")
+		(uuid "f5e8f36e-3650-44f6-97a6-948c67e63440")
 	)
 	(wire
 		(pts
@@ -20443,7 +20603,7 @@
 		(uuid "0248b930-afeb-45af-87fa-cca86f35a2f3")
 	)
 	(label "+5V"
-		(at 184.15 67.31 0)
+		(at 189.23 67.31 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20453,7 +20613,7 @@
 		(uuid "02aab9f7-af65-415c-b925-227e9a028438")
 	)
 	(label "CAN Hi"
-		(at 162.56 104.14 180)
+		(at 172.72 104.14 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20473,7 +20633,7 @@
 		(uuid "034bec95-50e2-4eff-9e7b-d028c5b5ee00")
 	)
 	(label "TFT_MISO"
-		(at 41.91 36.83 180)
+		(at 44.45 27.94 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20483,7 +20643,7 @@
 		(uuid "07902f5b-70a8-4fa6-a6f6-daa6dd3f4cb5")
 	)
 	(label "GND"
-		(at 48.26 63.5 180)
+		(at 43.18 63.5 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20513,7 +20673,7 @@
 		(uuid "0d77a0b8-7cce-44eb-ac21-091a0c716a26")
 	)
 	(label "3V3_ESP"
-		(at 130.81 127 180)
+		(at 144.78 127 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20593,7 +20753,7 @@
 		(uuid "2aba4ccb-6570-46cd-9d9d-ea22d722d73b")
 	)
 	(label "+5V"
-		(at 73.66 124.46 0)
+		(at 77.47 124.46 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20633,7 +20793,7 @@
 		(uuid "4683e343-d3cf-4d5d-a534-5b340144a31d")
 	)
 	(label "CANRx"
-		(at 73.66 127 0)
+		(at 73.66 116.84 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20673,7 +20833,7 @@
 		(uuid "568cec4e-7871-405f-a9f1-21a244d69058")
 	)
 	(label "SD_MOSI"
-		(at 195.58 115.57 0)
+		(at 184.15 115.57 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20773,12 +20933,12 @@
 		(uuid "7891818d-cd55-452f-9b4b-1f45d963a625")
 	)
 	(label "TOut_EIn"
-		(at 77.47 27.94 0)
+		(at 85.09 38.1 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "793f342c-0db6-4405-8ac4-ae3a93e229f9")
 	)
@@ -20803,16 +20963,6 @@
 		(uuid "7b313c72-e27f-423e-b367-eb5a9d62620c")
 	)
 	(label "GND"
-		(at 138.43 114.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7dc5c837-1c81-447f-b8e1-eb0b8a872015")
-	)
-	(label "GND"
 		(at 24.13 148.59 180)
 		(effects
 			(font
@@ -20833,7 +20983,7 @@
 		(uuid "831df399-6a20-414d-b6b1-1dc9d5bc95b2")
 	)
 	(label "CAN Lo"
-		(at 162.56 124.46 180)
+		(at 172.72 124.46 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20923,7 +21073,7 @@
 		(uuid "ad069ab2-3f6a-4b04-8d58-80ac09624bcb")
 	)
 	(label "3V3_Teen"
-		(at 48.26 67.31 180)
+		(at 43.18 67.31 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20963,7 +21113,7 @@
 		(uuid "b90bd446-74d9-4848-b62b-828914775717")
 	)
 	(label "GND"
-		(at 73.66 121.92 0)
+		(at 85.09 121.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20983,7 +21133,7 @@
 		(uuid "c0fce161-ddf7-4a3a-8736-b1eaeaaed4bd")
 	)
 	(label "CANTx"
-		(at 73.66 119.38 0)
+		(at 93.98 109.22 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -20993,7 +21143,7 @@
 		(uuid "c46ab349-f109-42c0-87bd-00ddaaa11bf0")
 	)
 	(label "GND"
-		(at 120.65 106.68 180)
+		(at 134.62 106.68 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -21013,27 +21163,27 @@
 		(uuid "d6598583-059b-4e1e-9ad5-1d2564718727")
 	)
 	(label "TIn_EOut"
-		(at 77.47 25.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e04bc8d9-1172-429a-a233-2a95c6d3d75b")
-	)
-	(label "TFT_MOSI"
-		(at 41.91 48.26 180)
+		(at 76.2 35.56 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
+		(uuid "e04bc8d9-1172-429a-a233-2a95c6d3d75b")
+	)
+	(label "TFT_MOSI"
+		(at 50.8 27.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
 		(uuid "e05e793f-31e0-436f-8f61-fc544dc1fd2b")
 	)
 	(label "3V3_Teen"
-		(at 48.26 40.64 180)
+		(at 43.18 40.64 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -21043,7 +21193,7 @@
 		(uuid "e2214498-f184-409c-a9da-33e4bb5775d1")
 	)
 	(label "SD_MISO"
-		(at 195.58 119.38 0)
+		(at 181.61 119.38 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -21111,6 +21261,97 @@
 			(justify left bottom)
 		)
 		(uuid "fa3724a1-5de1-4ab1-9ec9-be4e58761e38")
+	)
+	(label "GND"
+		(at 168.91 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fcb2110f-7492-4d10-8d5b-0e73604b175f")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 44.45 33.02 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "00707b91-566e-4f42-af06-09d889f35e43")
+		(property "Reference" "R19"
+			(at 38.354 31.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100"
+			(at 38.354 34.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 46.228 33.02 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 44.45 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 44.45 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7f5b668c-f735-4ba7-92b5-0a79cdcc66e0")
+		)
+		(pin "2"
+			(uuid "dab41363-9d88-44a4-a8c2-d84a9e13600d")
+		)
+		(instances
+			(project "DigitalDashDisplay2028"
+				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -21607,6 +21848,87 @@
 	)
 	(symbol
 		(lib_id "Device:R")
+		(at 189.23 119.38 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "200d9f89-a393-4247-b10a-d7f97ad1e9d6")
+		(property "Reference" "R21"
+			(at 187.96 125.476 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100"
+			(at 190.5 125.476 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 189.23 117.602 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 189.23 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 189.23 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e46377c2-a066-4a47-84fd-96116f0ab444")
+		)
+		(pin "2"
+			(uuid "6ef9f508-ff01-401b-aee8-fb32ea1dbea9")
+		)
+		(instances
+			(project "DigitalDashDisplay2028"
+				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
+					(reference "R21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
 		(at 24.13 109.22 0)
 		(unit 1)
 		(body_style 1)
@@ -21681,6 +22003,88 @@
 			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 76.2 29.21 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2a4b3855-5b9b-4c7c-a036-bc4d91b53b85")
+		(property "Reference" "R17"
+			(at 78.74 27.9399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100"
+			(at 78.74 30.4799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 77.978 29.21 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 76.2 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ada24cd1-4555-4dff-aa98-a9b45971ce0e")
+		)
+		(pin "2"
+			(uuid "25b8fbe9-b608-49de-b093-46d3b2165d70")
+		)
+		(instances
+			(project "DigitalDashDisplay2028"
+				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
+					(reference "R17")
 					(unit 1)
 				)
 			)
@@ -21762,88 +22166,6 @@
 			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "C2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 133.35 120.65 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(fields_autoplaced yes)
-		(uuid "2e2a210a-a761-42f2-bcd8-f1ed4d57d901")
-		(property "Reference" "R4"
-			(at 135.89 119.3799 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "60"
-			(at 135.89 121.9199 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 131.572 120.65 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 133.35 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, 60Ohm, 1%, 1/4W"
-			(at 133.35 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "e6032877-3c0d-4989-be2a-1d745eddb9b4")
-		)
-		(pin "1"
-			(uuid "824ac1cb-6de8-4c9f-a6f9-3072dc08fe59")
-		)
-		(instances
-			(project "DigitalDashDisplay2028"
-				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
-					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -22050,6 +22372,250 @@
 			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "ILI1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 73.66 123.19 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4cd86e81-f2fd-4202-bc67-95f4c0b3053b")
+		(property "Reference" "R15"
+			(at 68.58 124.714 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100"
+			(at 68.58 127.254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 75.438 123.19 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 73.66 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 73.66 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "36bf94c6-681d-435c-93d1-b44f9a1b5363")
+		)
+		(pin "2"
+			(uuid "a7ec55b3-76fc-4cc8-af63-1bbbb226a509")
+		)
+		(instances
+			(project "DigitalDashDisplay2028"
+				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 50.8 33.02 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "53730529-947b-40ad-bb71-49bf09bc9d22")
+		(property "Reference" "R18"
+			(at 53.34 31.7499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100"
+			(at 53.34 34.2899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 52.578 33.02 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 50.8 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "df29af93-35c0-4baf-9f57-361dbde90f54")
+		)
+		(pin "2"
+			(uuid "026590bb-7133-49d1-b57e-d7397cea0950")
+		)
+		(instances
+			(project "DigitalDashDisplay2028"
+				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
+					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 81.28 116.84 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5c1f1727-a135-43e6-b111-87432ac82d03")
+		(property "Reference" "C7"
+			(at 80.0099 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 83.312 113.538 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 85.09 115.8748 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 81.28 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "91b48938-9c26-405a-a493-ccc0c8c30eb0")
+		)
+		(pin "1"
+			(uuid "f3b53c74-3159-4552-a787-87f81ef8f181")
+		)
+		(instances
+			(project "DigitalDashDisplay2028"
+				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
+					(reference "C7")
 					(unit 1)
 				)
 			)
@@ -22458,6 +23024,250 @@
 			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 163.83 107.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "645d1d0c-b47b-4740-95f9-20b3bd075477")
+		(property "Reference" "R3"
+			(at 166.37 106.6799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "60"
+			(at 166.37 109.2199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 162.052 107.95 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 163.83 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, 60Ohm, 1%, 1/4W"
+			(at 163.83 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "99d847ab-1751-4935-a077-54b498e35a7d")
+		)
+		(pin "1"
+			(uuid "b1b433c3-a325-4d04-aff0-33c543fdcd97")
+		)
+		(instances
+			(project "DigitalDashDisplay2028"
+				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 190.5 115.57 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6d81e060-b00f-4c82-a6ec-2c4cf90f6509")
+		(property "Reference" "R20"
+			(at 187.706 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100"
+			(at 190.246 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 190.5 113.792 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 190.5 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2e2a6841-d8d9-45da-b8e3-f0266006fff7")
+		)
+		(pin "2"
+			(uuid "b14907a2-357e-4038-9fb0-4ca7fb327b26")
+		)
+		(instances
+			(project "DigitalDashDisplay2028"
+				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
+					(reference "R20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 93.98 115.57 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7b489606-f15f-4f23-b629-720a7d01f726")
+		(property "Reference" "R14"
+			(at 96.52 112.776 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100"
+			(at 96.52 115.316 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 95.758 115.57 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 93.98 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 93.98 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0c5591d0-a3d3-4d42-9d16-a3d827505b3a")
+		)
+		(pin "2"
+			(uuid "6c60f23a-d189-4c51-8a88-7840dde82c54")
+		)
+		(instances
+			(project "DigitalDashDisplay2028"
+				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
+					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -23220,7 +24030,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 120.65 113.03 0)
+		(at 134.62 113.03 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23231,7 +24041,7 @@
 		(fields_autoplaced yes)
 		(uuid "a0e36677-df2a-4099-b882-5319d7e3adbf")
 		(property "Reference" "R13"
-			(at 123.19 111.7599 0)
+			(at 137.16 111.7599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23242,7 +24052,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 123.19 114.2999 0)
+			(at 137.16 114.2999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23253,7 +24063,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 118.872 113.03 90)
+			(at 132.842 113.03 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23264,7 +24074,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 120.65 113.03 0)
+			(at 134.62 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23275,7 +24085,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 120.65 113.03 0)
+			(at 134.62 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23295,88 +24105,6 @@
 			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 133.35 107.95 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(fields_autoplaced yes)
-		(uuid "a869bd98-2f3e-410a-89d2-e7fb1d730fd8")
-		(property "Reference" "R3"
-			(at 135.89 106.6799 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "60"
-			(at 135.89 109.2199 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 131.572 107.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 133.35 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, 60Ohm, 1%, 1/4W"
-			(at 133.35 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "2c91edee-ecf5-4599-9cd7-8dbcb80c7102")
-		)
-		(pin "1"
-			(uuid "ed030df1-1932-4155-a27a-596b242fffae")
-		)
-		(instances
-			(project "DigitalDashDisplay2028"
-				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
-					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -23459,6 +24187,87 @@
 			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 179.07 68.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ae7944ee-8de1-4153-89fa-a76c2f3df811")
+		(property "Reference" "C6"
+			(at 182.88 67.3099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 182.372 70.612 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 180.0352 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 179.07 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "8916ea01-5383-4e02-9383-2cae4202cf1f")
+		)
+		(pin "1"
+			(uuid "4707c22f-a249-4628-b474-7d902ad1f9f1")
+		)
+		(instances
+			(project "DigitalDashDisplay2028"
+				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
+					(reference "C6")
 					(unit 1)
 				)
 			)
@@ -23869,8 +24678,90 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 85.09 31.75 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b4764858-6633-4e05-a359-feaff27c3a1c")
+		(property "Reference" "R16"
+			(at 87.63 30.4799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100"
+			(at 87.63 33.0199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 86.868 31.75 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 85.09 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 85.09 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ca16835f-7bc6-41d6-a40d-6a7089f9a8af")
+		)
+		(pin "2"
+			(uuid "8870e19e-4ee2-4f5a-9e33-4ecc043e0714")
+		)
+		(instances
+			(project "DigitalDashDisplay2028"
+				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
+					(reference "R16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "CFR-Symbol-Library:TCAN1051VDRQ1")
-		(at 80.01 119.38 0)
+		(at 93.98 119.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23881,7 +24772,7 @@
 		(fields_autoplaced yes)
 		(uuid "e387def9-df15-4c51-a54d-3e7af4571e51")
 		(property "Reference" "U5"
-			(at 100.33 109.22 0)
+			(at 114.3 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23891,7 +24782,7 @@
 			)
 		)
 		(property "Value" "TCAN1051VDRQ1"
-			(at 100.33 111.76 0)
+			(at 114.3 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23901,7 +24792,7 @@
 			)
 		)
 		(property "Footprint" "CFR-Footprint-Library:D8_TEX"
-			(at 80.01 119.38 0)
+			(at 93.98 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23913,7 +24804,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/gpn/tcan1051v-q1"
-			(at 80.01 119.38 0)
+			(at 93.98 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23925,7 +24816,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 119.38 0)
+			(at 93.98 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24291,7 +25182,7 @@
 	)
 	(symbol
 		(lib_id "CFR Library:AC1210-110-C")
-		(at 144.78 104.14 90)
+		(at 146.05 104.14 90)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -24302,7 +25193,7 @@
 		(dnp yes)
 		(uuid "ea4cc11f-f928-4784-a8b5-b84f3431d101")
 		(property "Reference" "T1"
-			(at 157.48 114.3 90)
+			(at 158.75 114.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24313,7 +25204,7 @@
 			)
 		)
 		(property "Value" ""
-			(at 144.78 104.14 0)
+			(at 146.05 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24323,7 +25214,7 @@
 			)
 		)
 		(property "Footprint" "CFR-Footprint-Library:AC1210-110-C"
-			(at 144.78 104.14 0)
+			(at 146.05 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24334,7 +25225,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 144.78 104.14 0)
+			(at 146.05 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24345,7 +25236,7 @@
 			)
 		)
 		(property "Description" "AC1210-110-C"
-			(at 144.78 104.14 0)
+			(at 146.05 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24371,6 +25262,169 @@
 			(project "DigitalDashDisplay2028"
 				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
 					(reference "T1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 163.83 120.65 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "ea724af8-7e77-4f00-bc11-f37ffcfe77db")
+		(property "Reference" "R4"
+			(at 166.37 119.3799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "60"
+			(at 166.37 121.9199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 162.052 120.65 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 163.83 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, 60Ohm, 1%, 1/4W"
+			(at 163.83 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "368092a6-f70c-452e-8c0e-242097097ca3")
+		)
+		(pin "1"
+			(uuid "5aed5927-4c5f-428e-a839-fb3325f97c7d")
+		)
+		(instances
+			(project "DigitalDashDisplay2028"
+				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 165.1 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f1f830e4-8847-4c7b-b7f1-3f42815d6192")
+		(property "Reference" "C5"
+			(at 168.91 81.2799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 168.402 84.582 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 166.0652 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 165.1 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "c0d5cbf6-3cd6-4fe3-8133-21fef5d5bcf5")
+		)
+		(pin "1"
+			(uuid "ee2ae39d-80d7-4c3d-a637-54357a3b822f")
+		)
+		(instances
+			(project "DigitalDashDisplay2028"
+				(path "/fd3c9ef8-c48c-474c-8aa9-920e9693aa71"
+					(reference "C5")
 					(unit 1)
 				)
 			)
