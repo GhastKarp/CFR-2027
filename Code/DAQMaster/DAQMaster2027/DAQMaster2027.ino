@@ -1,3 +1,14 @@
+/* ---------------------------------------------- */
+// Script designed to run on the CFR "DAQ Master" dashboard ESP32 datalogger (ESP32 Dev Module)
+// 
+// Required package downloads:
+//    Boards Manager:
+//       esp32
+//    Library Manager:
+//       ESP32-TWAI-CAN
+//       Esp_Software_Serial
+/* ---------------------------------------------- */
+
 #include <ESP32-TWAI-CAN.hpp>
 #include <SoftwareSerial.h>
 #include <SPI.h>
@@ -26,7 +37,7 @@ bool sdCardInitialized = false;
 const unsigned long SD_Init_Timeout = 500; // ms
 
 File dataFile;
-char dataBuffer[512]; // 512-character-long buffer to write to SD card
+uint8_t dataBuffer[512]; // 512-character-long buffer to write to SD card
 int dataBufferPosition = 0;
 
 bool collectingData = false;
@@ -252,7 +263,7 @@ void loop() {
   bool neutral = true;
 
   // CAN receive logic
-  if(ESP32Can.readFrame(rxFrame, CAN_RX_Timeout)){
+  while(ESP32Can.readFrame(rxFrame, CAN_RX_Timeout)){
     if(rxFrame.identifier == DAQA_CAN_ID){
       
     } else if(rxFrame.identifier == DAQB_CAN_ID){
@@ -303,7 +314,7 @@ void loop() {
 
   // Data logger
   if(collectingData){
-
+    
   }
 
   // Prev values refresh
