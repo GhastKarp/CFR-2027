@@ -42,22 +42,23 @@ int dataBufferPosition = 0;
 
 bool collectingData = false;
 
-const String sdDataHeaders[22] = {
+const String sdDataHeaders[23] = {
   "FLSus"/*0*/, "FRSus"/*1*/, "RLSus"/*2*/, "RRSus"/*3*/,
   "FLSpeed"/*4*/, "FRSpeed"/*5*/, "RLSpeed"/*6*/, "RRSpeed"/*7*/,
   "Steering"/*8*/,
   "RPM"/*9*/,
   "ECT"/*10*/,
-  "BattVolt"/*11*/,
-  "OilP"/*12*/,
-  "Gear"/*13*/,
-  "Brake"/*14*/,
-  "FAccX"/*15*/, "FAccY"/*16*/, "FAccZ"/*17*/,
-  "RAccX"/*18*/, "RAccY"/*19*/, "RAccZ"/*20*/,
-  ""/*21*/
+  "TPS"/*11*/
+  "BattVolt"/*12*/,
+  "OilP"/*13*/,
+  "Gear"/*14*/,
+  "Brake"/*15*/,
+  "FAccX"/*16*/, "FAccY"/*17*/, "FAccZ"/*18*/,
+  "RAccX"/*19*/, "RAccY"/*20*/, "RAccZ"/*21*/,
+  ""/*22*/
 };
 
-uint8_t currentDAQProfile[21] = {
+uint8_t currentDAQProfile[22] = {
   0, 1, 2, 3,
   4, 5, 6, 7,
   8,
@@ -67,8 +68,9 @@ uint8_t currentDAQProfile[21] = {
   12,
   13,
   14,
-  15, 16, 17,
-  18, 19, 20
+  15,
+  16, 17, 18,
+  19, 20, 21
 };
 
 // -------------------
@@ -123,14 +125,17 @@ const unsigned long serialWriteTimeout = 100; // ms
 
 const uint32_t DATA_REQUEST_CAN_ID = 0x0FF00000; // CAN ID for DAQ Master's transmit request
 
-const uint32_t DAQA_CAN_ID = 0x0CFFF000;         // CAN ID for DAQ Bus A
-const uint32_t DAQB_CAN_ID = 0x0CFFF001;         // CAN ID for DAQ Bus B
-
+const uint32_t DAQA_CAN_ID = 0x0CFFF000;         // CAN ID for DAQ Protocol A
+const uint32_t DAQB_CAN_ID = 0x0CFFF001;         // CAN ID for DAQ Protocol B
 const uint32_t PE6_CAN_ID = 0x0CFFF548;          // CAN ID for PE6
 const uint32_t PE4_CAN_ID = 0x0CFFF348;          // CAN ID for PE4
 const uint32_t PE1_CAN_ID = 0x0CFFD048;          // CAN ID for PE1
 
-const int CAN_Bit_Rate = 500; // Mb/s
+const uint8_t FrontDAQ_ID = 0xB7;                // Module ID for front DAQ module
+const uint8_t RearDAQ_ID = 0xBB;                 // Module ID for rear DAQ module
+const uint8_t ExtraDAQ_ID = 0xC5;                // Module ID for extra DAQ module
+
+const int CAN_Bit_Rate = 125; // Mb/s
 const int CAN_TX_Timeout = 10; // ms
 const int CAN_RX_Timeout = 10; // ms
 
@@ -265,9 +270,25 @@ void loop() {
   // CAN receive logic
   while(ESP32Can.readFrame(rxFrame, CAN_RX_Timeout)){
     if(rxFrame.identifier == DAQA_CAN_ID){
-      
-    } else if(rxFrame.identifier == DAQB_CAN_ID){
+      if(rxFrame.data[7] == FrontDAQ_ID){
+        
+      } else if(rxFrame.data[7] == RearDAQ_ID){
 
+      } else if(rxFrame.data[7] == RearDAQ_ID){
+
+      } else {
+        Serial.println("Unable to identify DAQ CAN frame");
+      }
+    } else if(rxFrame.identifier == DAQB_CAN_ID){
+      if(rxFrame.data[7] == FrontDAQ_ID){
+        
+      } else if(rxFrame.data[7] == RearDAQ_ID){
+
+      } else if(rxFrame.data[7] == RearDAQ_ID){
+
+      } else {
+        Serial.println("Unable to identify DAQ CAN frame");
+      }
     } else if(rxFrame.identifier == PE6_CAN_ID){ // Voltage & ECT
       Serial.println("PE6");
 
@@ -314,7 +335,24 @@ void loop() {
 
   // Data logger
   if(collectingData){
-    
+    int len = snprintf(
+      dataBuffer + datBufferPosition,
+      BUFFER_SIZE - dataBufferPosition,
+      "%lu,%.4f,%.4f,%.4f,%.4f,%.4f,%.2f,%.2f,%.2f,%.0f,%.4f,%.5f,%.5f,%.5f,%u,%lu\n",
+      loopTime,
+      FLSus,
+      FRSus,
+      RLSus,
+      RRSus,
+      SteeringAngle,
+      FLSpeed,
+      FRSpeed,
+      RLSpeed,
+      RRSpeed,
+      RPMVal,
+      ECT,
+      
+    );
   }
 
   // Prev values refresh
@@ -483,7 +521,7 @@ void startRecordingSDData() {
   // Print header line
   dataBufferPosition = 0;
   dataFile.print("Time_us,");
-  for(int i = 0; i < 21; i++){
+  for(int i = 0; i < 22; i++){
     dataFile.print(sdDataHeaders[currentDAQProfile[i]]);
   }
   dataFile.println("");
